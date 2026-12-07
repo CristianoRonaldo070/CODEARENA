@@ -1,0 +1,643 @@
+import { Question } from '../types';
+
+export const PRACTICE_QUESTIONS: Question[] = [
+  // 1. ARRAYS (3)
+  {
+    id: 'q-arr-1',
+    category: 'Arrays',
+    difficulty: 'Beginner',
+    type: 'predict_output',
+    language: 'python',
+    title: 'Array Slicing Output',
+    prompt: 'What does the following Python code print?',
+    codeSnippet: `nums = [10, 20, 30, 40, 50]
+print(nums[1:4])`,
+    options: ['[10, 20, 30, 40]', '[20, 30, 40]', '[20, 30, 40, 50]', '[10, 20, 30]'],
+    correctIndex: 1,
+    explanation: 'Python slicing nums[1:4] starts at index 1 (20) and stops before index 4, returning [20, 30, 40].',
+    xpReward: 5,
+  },
+  {
+    id: 'q-arr-2',
+    category: 'Arrays',
+    difficulty: 'Beginner',
+    type: 'find_error',
+    language: 'java',
+    title: 'Array Bounds Bug',
+    prompt: 'Identify the bug in this Java loop that computes the sum of an array:',
+    codeSnippet: `int[] arr = {4, 8, 15, 16};
+int sum = 0;
+for (int i = 0; i <= arr.length; i++) {
+    sum += arr[i];
+}`,
+    options: [
+      'sum should be initialized to 1 instead of 0',
+      'i <= arr.length causes ArrayIndexOutOfBoundsException on the last iteration',
+      'arr.length must be written as arr.length()',
+      'int[] arr cannot be initialized with curly braces',
+    ],
+    correctIndex: 1,
+    explanation: 'Valid indices are 0 to arr.length - 1. Using <= accesses index 4, which is out of bounds.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-arr-3',
+    category: 'Arrays',
+    difficulty: 'Intermediate',
+    type: 'complexity',
+    language: 'pseudocode',
+    title: 'Dynamic Array Append vs Insert at Start',
+    prompt: 'What are the time complexities of inserting at the beginning of an array vs appending at the end (amortized) for n elements?',
+    options: [
+      'Beginning: O(1), End: O(n)',
+      'Beginning: O(n), End: O(1) amortized',
+      'Beginning: O(log n), End: O(1)',
+      'Both are O(1)',
+    ],
+    correctIndex: 1,
+    explanation: 'Inserting at index 0 requires shifting all n elements right in O(n) time, whereas appending at the end is O(1) amortized.',
+    xpReward: 8,
+  },
+
+  // 2. STRINGS (3)
+  {
+    id: 'q-str-1',
+    category: 'Strings',
+    difficulty: 'Beginner',
+    type: 'mcq',
+    language: 'java',
+    title: 'String Immutability & Comparison',
+    prompt: 'Which expression reliably compares the text contents of two Java String objects `a` and `b`?',
+    options: ['a == b', 'a.equals(b)', 'a = b', 'a.compare(b)'],
+    correctIndex: 1,
+    explanation: 'In Java, == compares object references, while .equals() compares character sequences.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-str-2',
+    category: 'Strings',
+    difficulty: 'Beginner',
+    type: 'predict_output',
+    language: 'javascript',
+    title: 'String Immutability in JavaScript',
+    prompt: 'What will be logged to the console?',
+    codeSnippet: `let word = "code";
+word[0] = "C";
+console.log(word);`,
+    options: ['"Code"', '"code"', '"C"', 'null'],
+    correctIndex: 1,
+    explanation: 'Strings in JavaScript are immutable primitives; assigning word[0] = "C" does not mutate "code".',
+    xpReward: 5,
+  },
+  {
+    id: 'q-str-3',
+    category: 'Strings',
+    difficulty: 'Intermediate',
+    type: 'arrange_code',
+    language: 'python',
+    title: 'Palindrome Check Order',
+    prompt: 'Arrange the lines in the correct order to check whether string `s` is a palindrome using two pointers:',
+    arrangeLines: [
+      'left, right = 0, len(s) - 1',
+      'while left < right:',
+      '    if s[left] != s[right]: return False',
+      '    left += 1; right -= 1',
+      'return True',
+    ],
+    correctOrder: [0, 1, 2, 3, 4],
+    explanation: 'Initialize pointers at both ends, compare characters while left < right, move inward, and return True if all match.',
+    xpReward: 10,
+  },
+
+  // 3. LOOPS (3)
+  {
+    id: 'q-loop-1',
+    category: 'Loops',
+    difficulty: 'Beginner',
+    type: 'predict_output',
+    language: 'c',
+    title: 'Loop with continue',
+    prompt: 'What is printed by this C loop?',
+    codeSnippet: `int sum = 0;
+for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue;
+    sum += i;
+}
+printf("%d", sum);`,
+    options: ['15', '12', '3', '10'],
+    correctIndex: 1,
+    explanation: '1 + 2 + 4 + 5 = 12 because continue skips adding i when i == 3.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-loop-2',
+    category: 'Loops',
+    difficulty: 'Beginner',
+    type: 'find_error',
+    language: 'python',
+    title: 'Infinite While Loop',
+    prompt: 'Why does the following Python loop never terminate when n = 5?',
+    codeSnippet: `n = 5
+while n > 0:
+    print(n)`,
+    options: [
+      'while requires parentheses around n > 0',
+      'n is never decremented inside the loop body',
+      'print(n) resets n to 5',
+      'Python does not support while loops',
+    ],
+    correctIndex: 1,
+    explanation: 'Because n stays 5 on every iteration, n > 0 remains True forever.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-loop-3',
+    category: 'Loops',
+    difficulty: 'Intermediate',
+    type: 'complexity',
+    language: 'pseudocode',
+    title: 'Nested Loop Complexity',
+    prompt: 'What is the time complexity of this nested loop structure?',
+    codeSnippet: `for i from 0 to n - 1:
+    for j from i to n - 1:
+        count += 1`,
+    options: ['O(n)', 'O(n log n)', 'O(n^2)', 'O(2^n)'],
+    correctIndex: 2,
+    explanation: 'The inner loop runs n + (n-1) + ... + 1 = n(n+1)/2 times, which is O(n^2).',
+    xpReward: 8,
+  },
+
+  // 4. FUNCTIONS (3)
+  {
+    id: 'q-fn-1',
+    category: 'Functions',
+    difficulty: 'Beginner',
+    type: 'predict_output',
+    language: 'python',
+    title: 'Missing Return Statement',
+    prompt: 'What does this Python snippet print?',
+    codeSnippet: `def add(a, b):
+    result = a + b
+
+print(add(3, 4))`,
+    options: ['7', '0', 'None', 'Error'],
+    correctIndex: 2,
+    explanation: 'Without an explicit return statement, a Python function returns None.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-fn-2',
+    category: 'Functions',
+    difficulty: 'Intermediate',
+    type: 'predict_output',
+    language: 'cpp',
+    title: 'Pass by Value vs Reference',
+    prompt: 'What is the output of this C++ code?',
+    codeSnippet: `void update(int a, int& b) {
+    a += 10;
+    b += 10;
+}
+int main() {
+    int x = 5, y = 5;
+    update(x, y);
+    std::cout << x << " " << y;
+}`,
+    options: ['15 15', '5 15', '15 5', '5 5'],
+    correctIndex: 1,
+    explanation: 'a is passed by value (copy), so x stays 5. b is a reference to y, so y becomes 15.',
+    xpReward: 8,
+  },
+  {
+    id: 'q-fn-3',
+    category: 'Functions',
+    difficulty: 'Intermediate',
+    type: 'mcq',
+    language: 'pseudocode',
+    title: 'Recursion Requirement',
+    prompt: 'Which two elements are essential in every terminating recursive function?',
+    options: [
+      'A global counter and a while loop',
+      'A reachable base case and a recursive step moving toward it',
+      'At least two return types and a pointer',
+      'A switch statement and memoization table',
+    ],
+    correctIndex: 1,
+    explanation: 'A base case stops recursion, and the recursive case reduces the problem toward that base case.',
+    xpReward: 8,
+  },
+
+  // 5. OOP (3)
+  {
+    id: 'q-oop-1',
+    category: 'OOP',
+    difficulty: 'Beginner',
+    type: 'mcq',
+    language: 'java',
+    title: 'Purpose of Encapsulation',
+    prompt: 'Which OOP principle hides internal object state behind private fields and exposes controlled public methods?',
+    options: ['Polymorphism', 'Encapsulation', 'Recursion', 'Overloading'],
+    correctIndex: 1,
+    explanation: 'Encapsulation bundles data and methods together while restricting direct external access to internal state.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-oop-2',
+    category: 'OOP',
+    difficulty: 'Intermediate',
+    type: 'predict_output',
+    language: 'java',
+    title: 'Runtime Polymorphism (Overriding)',
+    prompt: 'What does this Java program output?',
+    codeSnippet: `class Animal {
+    void speak() { System.out.println("Sound"); }
+}
+class Dog extends Animal {
+    @Override
+    void speak() { System.out.println("Bark"); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Animal pet = new Dog();
+        pet.speak();
+    }
+}`,
+    options: ['Sound', 'Bark', 'Compilation error', 'Sound followed by Bark'],
+    correctIndex: 1,
+    explanation: 'Method dispatch in Java is dynamic at runtime: the actual object is a Dog, so Dog.speak() runs.',
+    xpReward: 8,
+  },
+  {
+    id: 'q-oop-3',
+    category: 'OOP',
+    difficulty: 'Intermediate',
+    type: 'find_error',
+    language: 'cpp',
+    title: 'C++ Private Access Error',
+    prompt: 'Why will this C++ code fail to compile?',
+    codeSnippet: `class Account {
+    int balance = 100;
+};
+int main() {
+    Account acc;
+    std::cout << acc.balance;
+}`,
+    options: [
+      'Classes cannot initialize int fields',
+      'balance is private by default in a C++ class',
+      'Account needs a destructor',
+      'std::cout cannot print int values',
+    ],
+    correctIndex: 1,
+    explanation: 'In C++, class members default to private unless placed under public:.',
+    xpReward: 8,
+  },
+
+  // 6. SEARCHING (3)
+  {
+    id: 'q-search-1',
+    category: 'Searching',
+    difficulty: 'Beginner',
+    type: 'mcq',
+    language: 'pseudocode',
+    title: 'Binary Search Precondition',
+    prompt: 'What must be true about an array before Binary Search can be applied reliably?',
+    options: [
+      'Its length must be a power of 2',
+      'All elements must be positive integers',
+      'The array must be sorted in monotonic order',
+      'There must be no duplicate numbers',
+    ],
+    correctIndex: 2,
+    explanation: 'Binary Search halves the search space by comparing the target with the midpoint, which only works on sorted data.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-search-2',
+    category: 'Searching',
+    difficulty: 'Intermediate',
+    type: 'algorithm_trace',
+    language: 'pseudocode',
+    title: 'Trace Binary Search Midpoints',
+    prompt: 'Trace Binary Search for target = 23 in sorted array [3, 8, 12, 17, 23, 31, 45] (indices 0..6) using mid = floor((low + high) / 2). Which sequence of indices is checked?',
+    options: [
+      'Index 3 (17), then index 5 (31), then index 4 (23)',
+      'Index 0 (3), index 1 (8), index 2 (12)',
+      'Index 3 (17), then index 4 (23)',
+      'Index 4 (23) immediately',
+    ],
+    correctIndex: 0,
+    explanation: 'First mid = (0+6)/2 = 3 (17 < 23 -> low=4). Next mid = (4+6)/2 = 5 (31 > 23 -> high=4). Next mid = (4+4)/2 = 4 (23 == target).',
+    xpReward: 10,
+  },
+  {
+    id: 'q-search-3',
+    category: 'Searching',
+    difficulty: 'Beginner',
+    type: 'complexity',
+    language: 'pseudocode',
+    title: 'Binary Search Maximum Steps',
+    prompt: 'Approximately how many comparisons at most does Binary Search need on a sorted array of 1,024 elements?',
+    options: ['Around 10–11 comparisons', '512 comparisons', '1,024 comparisons', '100 comparisons'],
+    correctIndex: 0,
+    explanation: 'Since 2^10 = 1024, O(log2 n) halves the search interval in at most ~11 steps.',
+    xpReward: 8,
+  },
+
+  // 7. SORTING (3)
+  {
+    id: 'q-sort-1',
+    category: 'Sorting',
+    difficulty: 'Beginner',
+    type: 'algorithm_trace',
+    language: 'pseudocode',
+    title: 'Bubble Sort First Pass',
+    prompt: 'After ONE complete outer pass of standard Bubble Sort (ascending) on [5, 1, 4, 2, 8], what is the array state?',
+    options: [
+      '[1, 2, 4, 5, 8]',
+      '[1, 4, 2, 5, 8]',
+      '[1, 5, 4, 2, 8]',
+      '[5, 1, 2, 4, 8]',
+    ],
+    correctIndex: 1,
+    explanation: 'Pass 1 swaps (5,1)->[1,5,4,2,8], (5,4)->[1,4,5,2,8], (5,2)->[1,4,2,5,8], and leaves (5,8) unchanged.',
+    xpReward: 8,
+  },
+  {
+    id: 'q-sort-2',
+    category: 'Sorting',
+    difficulty: 'Intermediate',
+    type: 'complexity',
+    language: 'pseudocode',
+    title: 'Merge Sort Complexity',
+    prompt: 'What are the worst-case time and auxiliary space complexities of standard Merge Sort on an array of size n?',
+    options: [
+      'Time: O(n^2), Space: O(1)',
+      'Time: O(n log n), Space: O(n)',
+      'Time: O(n log n), Space: O(1)',
+      'Time: O(n), Space: O(n)',
+    ],
+    correctIndex: 1,
+    explanation: 'Merge Sort always splits the array in half (log n levels) and merges in O(n) using O(n) temporary space.',
+    xpReward: 8,
+  },
+  {
+    id: 'q-sort-3',
+    category: 'Sorting',
+    difficulty: 'Advanced',
+    type: 'arrange_code',
+    language: 'pseudocode',
+    title: 'Insertion Sort Core Steps',
+    prompt: 'Arrange the steps of the inner insertion sort pass for index `i` (where `key = arr[i]`):',
+    arrangeLines: [
+      'key = arr[i]',
+      'j = i - 1',
+      'while j >= 0 and arr[j] > key:',
+      '    arr[j + 1] = arr[j]; j -= 1',
+      'arr[j + 1] = key',
+    ],
+    correctOrder: [0, 1, 2, 3, 4],
+    explanation: 'Save arr[i] as key, shift larger elements left-to-right while j >= 0, then place key at arr[j + 1].',
+    xpReward: 10,
+  },
+
+  // 8. STACK (3)
+  {
+    id: 'q-stack-1',
+    category: 'Stack',
+    difficulty: 'Beginner',
+    type: 'mcq',
+    language: 'pseudocode',
+    title: 'Stack Ordering Principle',
+    prompt: 'Which access order defines a Stack data structure?',
+    options: ['FIFO (First-In, First-Out)', 'LIFO (Last-In, First-Out)', 'Random Access', 'Priority Order'],
+    correctIndex: 1,
+    explanation: 'A stack pushes and pops from the same top end, following Last-In, First-Out (LIFO).',
+    xpReward: 5,
+  },
+  {
+    id: 'q-stack-2',
+    category: 'Stack',
+    difficulty: 'Beginner',
+    type: 'algorithm_trace',
+    language: 'pseudocode',
+    title: 'Trace Stack Operations',
+    prompt: 'Starting with an empty stack, perform: PUSH(10), PUSH(20), POP(), PUSH(30), PEEK(). What value does PEEK() return?',
+    options: ['10', '20', '30', 'Empty'],
+    correctIndex: 2,
+    explanation: 'After PUSH(10), PUSH(20) -> [10,20]; POP() removes 20 -> [10]; PUSH(30) -> [10,30]; PEEK() sees 30.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-stack-3',
+    category: 'Stack',
+    difficulty: 'Intermediate',
+    type: 'mcq',
+    language: 'pseudocode',
+    title: 'Classic Stack Application',
+    prompt: 'Which problem is directly solved using a Stack in O(n) time?',
+    options: [
+      'Shortest path in a weighted graph',
+      'Checking balanced parentheses "{[()]}"',
+      'Finding median of an unsorted stream',
+      'Breadth-First Search level traversal',
+    ],
+    correctIndex: 1,
+    explanation: 'Opening brackets are pushed onto a stack and matched/popped when closing brackets appear.',
+    xpReward: 8,
+  },
+
+  // 9. QUEUE (3)
+  {
+    id: 'q-queue-1',
+    category: 'Queue',
+    difficulty: 'Beginner',
+    type: 'algorithm_trace',
+    language: 'pseudocode',
+    title: 'Trace Queue Operations',
+    prompt: 'Starting with an empty queue, execute: ENQUEUE(5), ENQUEUE(12), DEQUEUE(), ENQUEUE(19), FRONT(). What does FRONT() return?',
+    options: ['5', '12', '19', 'Empty'],
+    correctIndex: 1,
+    explanation: 'Queue is FIFO: 5 leaves first on DEQUEUE(), leaving 12 at the front followed by 19.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-queue-2',
+    category: 'Queue',
+    difficulty: 'Intermediate',
+    type: 'complexity',
+    language: 'pseudocode',
+    title: 'Circular Queue vs Array Shift Queue',
+    prompt: 'Why is a circular buffer (or linked queue) preferred over shifting elements in a plain array after every DEQUEUE?',
+    options: [
+      'Array shifting makes DEQUEUE O(n), whereas a circular buffer achieves O(1)',
+      'Circular buffers automatically sort elements',
+      'Array queues cannot store integers',
+      'Circular buffers use O(n^2) memory',
+    ],
+    correctIndex: 0,
+    explanation: 'Maintaining front and rear indices modulo capacity avoids shifting n-1 elements on dequeue.',
+    xpReward: 8,
+  },
+  {
+    id: 'q-queue-3',
+    category: 'Queue',
+    difficulty: 'Intermediate',
+    type: 'mcq',
+    language: 'pseudocode',
+    title: 'Queue in Graph Algorithms',
+    prompt: 'Which traversal algorithm fundamentally relies on a FIFO Queue?',
+    options: ['Depth-First Search (DFS)', 'Breadth-First Search (BFS)', 'Binary Search', 'Quick Sort'],
+    correctIndex: 1,
+    explanation: 'BFS visits nodes level by level using a FIFO queue of frontier vertices.',
+    xpReward: 8,
+  },
+
+  // 10. LINKED LISTS (3)
+  {
+    id: 'q-ll-1',
+    category: 'Linked Lists',
+    difficulty: 'Beginner',
+    type: 'complexity',
+    language: 'pseudocode',
+    title: 'Linked List Insertion vs Random Access',
+    prompt: 'In a singly linked list with a `head` pointer, what is the time complexity of inserting at the head vs accessing the k-th element?',
+    options: [
+      'Head insert: O(1), Access k-th: O(k)',
+      'Head insert: O(n), Access k-th: O(1)',
+      'Both O(1)',
+      'Both O(log n)',
+    ],
+    correctIndex: 0,
+    explanation: 'Updating head takes constant O(1) pointer reassignments, while reaching index k requires traversing k links.',
+    xpReward: 8,
+  },
+  {
+    id: 'q-ll-2',
+    category: 'Linked Lists',
+    difficulty: 'Intermediate',
+    type: 'arrange_code',
+    language: 'pseudocode',
+    title: 'Insert Node at Beginning',
+    prompt: 'Order the steps to insert `newNode` at the front of a singly linked list without losing the list:',
+    arrangeLines: [
+      'Allocate newNode with data',
+      'Set newNode.next = head',
+      'Set head = newNode',
+    ],
+    correctOrder: [0, 1, 2],
+    explanation: 'You must point newNode.next to the current head BEFORE moving head to newNode, otherwise you lose the rest of the list.',
+    xpReward: 8,
+  },
+  {
+    id: 'q-ll-3',
+    category: 'Linked Lists',
+    difficulty: 'Advanced',
+    type: 'find_error',
+    language: 'pseudocode',
+    title: 'Broken Linked List Deletion',
+    prompt: 'What is wrong with this attempt to delete the node AFTER `prev` in a singly linked list?',
+    codeSnippet: `prev.next = prev.next.next
+// Assume prev.next could be null`,
+    options: [
+      'It reverses the list',
+      'If prev.next is null, accessing prev.next.next causes a null pointer error',
+      'It deletes prev itself',
+      'Singly linked lists cannot delete nodes',
+    ],
+    correctIndex: 1,
+    explanation: 'Always check `if prev != null && prev.next != null` before dereferencing `prev.next.next`.',
+    xpReward: 10,
+  },
+
+  // 11. TREES (3)
+  {
+    id: 'q-tree-1',
+    category: 'Trees',
+    difficulty: 'Beginner',
+    type: 'mcq',
+    language: 'pseudocode',
+    title: 'BST Inorder Property',
+    prompt: 'Which Binary Search Tree (BST) traversal visits all keys in ascending sorted order?',
+    options: ['Preorder (Root, Left, Right)', 'Inorder (Left, Root, Right)', 'Postorder (Left, Right, Root)', 'Level-order'],
+    correctIndex: 1,
+    explanation: 'In a BST, all left-subtree keys are smaller and all right-subtree keys are larger, so Inorder yields sorted order.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-tree-2',
+    category: 'Trees',
+    difficulty: 'Intermediate',
+    type: 'algorithm_trace',
+    language: 'pseudocode',
+    title: 'Trace Preorder Traversal',
+    prompt: 'A BST is built by inserting 50, 30, 70, 20, 40 in that order. What is its Preorder traversal?',
+    options: [
+      '20, 30, 40, 50, 70',
+      '50, 30, 20, 40, 70',
+      '20, 40, 30, 70, 50',
+      '50, 70, 30, 40, 20',
+    ],
+    correctIndex: 1,
+    explanation: 'Preorder visits Root (50), then Left subtree (30 -> 20 -> 40), then Right subtree (70).',
+    xpReward: 10,
+  },
+  {
+    id: 'q-tree-3',
+    category: 'Trees',
+    difficulty: 'Advanced',
+    type: 'complexity',
+    language: 'pseudocode',
+    title: 'Unbalanced BST Worst Case',
+    prompt: 'If keys [1, 2, 3, 4, 5, 6] are inserted sequentially into an unbalanced BST, what is the search time complexity?',
+    options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'],
+    correctIndex: 2,
+    explanation: 'Sorted insertion creates a right-skewed chain of height n, degrading search to O(n).',
+    xpReward: 10,
+  },
+
+  // 12. GRAPHS (3)
+  {
+    id: 'q-graph-1',
+    category: 'Graphs',
+    difficulty: 'Beginner',
+    type: 'mcq',
+    language: 'pseudocode',
+    title: 'BFS vs DFS Data Structures',
+    prompt: 'Which data structure pair matches Breadth-First Search (BFS) and Depth-First Search (DFS) respectively?',
+    options: [
+      'BFS uses Stack, DFS uses Queue',
+      'BFS uses Queue, DFS uses Stack (or recursion call stack)',
+      'Both require a Binary Search Tree',
+      'BFS uses Heap, DFS uses Array',
+    ],
+    correctIndex: 1,
+    explanation: 'BFS explores nearest neighbors first via a Queue; DFS goes deep along a branch via a Stack or recursion.',
+    xpReward: 5,
+  },
+  {
+    id: 'q-graph-2',
+    category: 'Graphs',
+    difficulty: 'Intermediate',
+    type: 'mcq',
+    language: 'pseudocode',
+    title: 'Unweighted Shortest Path',
+    prompt: 'Which graph traversal guarantees finding the shortest path (minimum number of edges) in an unweighted graph?',
+    options: ['Depth-First Search (DFS)', 'Breadth-First Search (BFS)', 'Postorder traversal', 'Insertion Sort'],
+    correctIndex: 1,
+    explanation: 'Because BFS explores vertices in order of edge distance from the source, the first time it reaches a node is via the shortest path.',
+    xpReward: 8,
+  },
+  {
+    id: 'q-graph-3',
+    category: 'Graphs',
+    difficulty: 'Advanced',
+    type: 'complexity',
+    language: 'pseudocode',
+    title: 'Graph Traversal Complexity (Adjacency List)',
+    prompt: 'For a graph with V vertices and E edges represented using an adjacency list, what is the time complexity of BFS/DFS?',
+    options: ['O(V)', 'O(E)', 'O(V + E)', 'O(V * E)'],
+    correctIndex: 2,
+    explanation: 'Each vertex is visited at most once and each edge in the adjacency list is inspected at most once (or twice if undirected), giving O(V + E).',
+    xpReward: 10,
+  },
+];

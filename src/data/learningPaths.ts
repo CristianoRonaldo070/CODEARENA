@@ -1,0 +1,397 @@
+import { LanguageId, LearningPath, Lesson } from '../types';
+import { JAVA_LESSONS, PYTHON_LESSONS } from './lessonsJavaPython';
+import { C_LESSONS, CPP_LESSONS, JS_LESSONS } from './lessonsCCppJs';
+
+export const ALL_LESSONS: Lesson[] = [
+  ...JAVA_LESSONS,
+  ...PYTHON_LESSONS,
+  ...C_LESSONS,
+  ...CPP_LESSONS,
+  ...JS_LESSONS,
+];
+
+export const LEARNING_PATHS: LearningPath[] = [
+  {
+    id: 'java',
+    name: 'Java',
+    shortName: 'Java',
+    tagline: 'Strongly typed OOP & enterprise fundamentals',
+    description:
+      'Build rock-solid programming habits with Java: JVM compilation, static types, control flow, arrays, and object-oriented architecture.',
+    badgeColor: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800',
+    roadmap: [
+      {
+        id: 'java-rm-1',
+        title: 'Introduction to Java',
+        order: 1,
+        difficulty: 'Beginner',
+        summary: 'JVM bytecode, class structure, and public static void main.',
+        lessonId: 'java-intro',
+      },
+      {
+        id: 'java-rm-2',
+        title: 'Variables and Data Types',
+        order: 2,
+        difficulty: 'Beginner',
+        summary: 'Primitives (int, double, char, boolean) and String.',
+        lessonId: 'java-variables',
+      },
+      {
+        id: 'java-rm-3',
+        title: 'Operators & Conditional Statements',
+        order: 3,
+        difficulty: 'Beginner',
+        summary: 'Comparison operators, if-else chains, and logical gates.',
+        lessonId: 'java-conditionals',
+      },
+      {
+        id: 'java-rm-4',
+        title: 'Loops',
+        order: 4,
+        difficulty: 'Beginner',
+        summary: 'for, while, do-while, break, and continue.',
+        lessonId: 'java-loops',
+      },
+      {
+        id: 'java-rm-5',
+        title: 'Arrays',
+        order: 5,
+        difficulty: 'Beginner',
+        summary: 'Zero-based indexing, traversal, and bounds safety.',
+        lessonId: 'java-arrays',
+      },
+      {
+        id: 'java-rm-6',
+        title: 'Strings',
+        order: 6,
+        difficulty: 'Beginner',
+        summary: 'Immutability, .equals(), substring(), and StringBuilder.',
+      },
+      {
+        id: 'java-rm-7',
+        title: 'Methods',
+        order: 7,
+        difficulty: 'Beginner',
+        summary: 'Parameters, return types, method overloading, and stack frames.',
+      },
+      {
+        id: 'java-rm-8',
+        title: 'Object-Oriented Programming',
+        order: 8,
+        difficulty: 'Intermediate',
+        summary: 'Designing programs around state and behavior.',
+      },
+      {
+        id: 'java-rm-9',
+        title: 'Classes and Objects',
+        order: 9,
+        difficulty: 'Intermediate',
+        summary: 'Constructors, fields, instance methods, and the this keyword.',
+      },
+      {
+        id: 'java-rm-10',
+        title: 'Inheritance',
+        order: 10,
+        difficulty: 'Intermediate',
+        summary: 'Extending base classes with extends and super.',
+      },
+      {
+        id: 'java-rm-11',
+        title: 'Polymorphism',
+        order: 11,
+        difficulty: 'Intermediate',
+        summary: 'Compile-time overloading and runtime method overriding.',
+      },
+      {
+        id: 'java-rm-12',
+        title: 'Abstraction & Encapsulation',
+        order: 12,
+        difficulty: 'Intermediate',
+        summary: 'Abstract classes, interfaces, private fields, and getters/setters.',
+      },
+      {
+        id: 'java-rm-13',
+        title: 'Exception Handling',
+        order: 13,
+        difficulty: 'Intermediate',
+        summary: 'try-catch-finally, checked vs unchecked exceptions, and throw.',
+      },
+      {
+        id: 'java-rm-14',
+        title: 'Collections Framework',
+        order: 14,
+        difficulty: 'Intermediate',
+        summary: 'ArrayList, HashMap, HashSet, and iteration patterns.',
+      },
+      {
+        id: 'java-rm-15',
+        title: 'File Handling & Multithreading',
+        order: 15,
+        difficulty: 'Advanced',
+        summary: 'BufferedReader/Files I/O and concurrent Threads.',
+      },
+    ],
+  },
+  {
+    id: 'python',
+    name: 'Python',
+    shortName: 'Python',
+    tagline: 'Clean syntax, rapid problem solving & data structures',
+    description:
+      'Master Python from indentation and dynamic types to lists, dictionaries, functions, and recursion for algorithmic thinking.',
+    badgeColor: 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800',
+    roadmap: [
+      {
+        id: 'py-rm-1',
+        title: 'Introduction to Python',
+        order: 1,
+        difficulty: 'Beginner',
+        summary: 'Indentation rules, print(), comments, and f-strings.',
+        lessonId: 'python-intro',
+      },
+      {
+        id: 'py-rm-2',
+        title: 'Variables and Dynamic Types',
+        order: 2,
+        difficulty: 'Beginner',
+        summary: 'int, float, str, bool, floor division, and type conversion.',
+        lessonId: 'python-variables',
+      },
+      {
+        id: 'py-rm-3',
+        title: 'Conditionals and Loops',
+        order: 3,
+        difficulty: 'Beginner',
+        summary: 'if/elif/else, range(), for loops, and while loops.',
+        lessonId: 'python-control',
+      },
+      {
+        id: 'py-rm-4',
+        title: 'Lists, Tuples, and Dictionaries',
+        order: 4,
+        difficulty: 'Beginner',
+        summary: 'Slicing, negative indexing, and O(1) dictionary lookups.',
+        lessonId: 'python-lists',
+      },
+      {
+        id: 'py-rm-5',
+        title: 'Functions and Recursion Basics',
+        order: 5,
+        difficulty: 'Intermediate',
+        summary: 'def, return values, type hints, and recursive base cases.',
+        lessonId: 'python-functions',
+      },
+      {
+        id: 'py-rm-6',
+        title: 'Strings & Comprehensions',
+        order: 6,
+        difficulty: 'Intermediate',
+        summary: 'List/dict comprehensions and string manipulation methods.',
+      },
+      {
+        id: 'py-rm-7',
+        title: 'Modules, Files & Exceptions',
+        order: 7,
+        difficulty: 'Intermediate',
+        summary: 'with open(...), try/except, and organizing Python modules.',
+      },
+      {
+        id: 'py-rm-8',
+        title: 'Object-Oriented Python',
+        order: 8,
+        difficulty: 'Intermediate',
+        summary: 'Classes, __init__, self, inheritance, and dataclasses.',
+      },
+      {
+        id: 'py-rm-9',
+        title: 'Algorithmic Problem Solving',
+        order: 9,
+        difficulty: 'Advanced',
+        summary: 'Sets, heaps (heapq), deque, and time complexity trade-offs.',
+      },
+    ],
+  },
+  {
+    id: 'c',
+    name: 'C',
+    shortName: 'C',
+    tagline: 'Systems foundations, memory layout & pointers',
+    description:
+      'Understand how software meets hardware: compilation, format specifiers, control structures, arrays, and pointer arithmetic.',
+    badgeColor: 'bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
+    roadmap: [
+      {
+        id: 'c-rm-1',
+        title: 'Introduction to C',
+        order: 1,
+        difficulty: 'Beginner',
+        summary: '#include <stdio.h>, main(void), and printf.',
+        lessonId: 'c-intro',
+      },
+      {
+        id: 'c-rm-2',
+        title: 'Data Types, Operators & I/O',
+        order: 2,
+        difficulty: 'Beginner',
+        summary: 'Primitive sizes, format specifiers, and explicit casting.',
+        lessonId: 'c-variables',
+      },
+      {
+        id: 'c-rm-3',
+        title: 'Control Flow & Loops',
+        order: 3,
+        difficulty: 'Beginner',
+        summary: 'if-else, switch, for, while, and do-while.',
+        lessonId: 'c-control',
+      },
+      {
+        id: 'c-rm-4',
+        title: 'Arrays and Pointers Introduction',
+        order: 4,
+        difficulty: 'Intermediate',
+        summary: 'Memory addresses (&), dereferencing (*), and swap by pointer.',
+        lessonId: 'c-arrays-pointers',
+      },
+      {
+        id: 'c-rm-5',
+        title: 'C Strings & Character Arrays',
+        order: 5,
+        difficulty: 'Intermediate',
+        summary: 'Null terminators (\\0), strlen, strcmp, and buffer safety.',
+      },
+      {
+        id: 'c-rm-6',
+        title: 'Structs & Dynamic Memory',
+        order: 6,
+        difficulty: 'Advanced',
+        summary: 'struct definitions, malloc, calloc, free, and leak prevention.',
+      },
+    ],
+  },
+  {
+    id: 'cpp',
+    name: 'C++',
+    shortName: 'C++',
+    tagline: 'High-performance OOP & Standard Template Library',
+    description:
+      'Combine low-level efficiency with modern abstractions: streams, references, std::vector, STL algorithms, and C++ classes.',
+    badgeColor: 'bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800',
+    roadmap: [
+      {
+        id: 'cpp-rm-1',
+        title: 'Introduction to C++',
+        order: 1,
+        difficulty: 'Beginner',
+        summary: 'iostream, std::cout, namespaces, and compilation.',
+        lessonId: 'cpp-intro',
+      },
+      {
+        id: 'cpp-rm-2',
+        title: 'Types, References & Control Flow',
+        order: 2,
+        difficulty: 'Beginner',
+        summary: 'References (&), const references, and range-based loops.',
+        lessonId: 'cpp-types-control',
+      },
+      {
+        id: 'cpp-rm-3',
+        title: 'STL Vectors & Algorithms',
+        order: 3,
+        difficulty: 'Beginner',
+        summary: 'std::vector, iterators, and std::sort.',
+        lessonId: 'cpp-vectors-stl',
+      },
+      {
+        id: 'cpp-rm-4',
+        title: 'Classes and Constructors',
+        order: 4,
+        difficulty: 'Intermediate',
+        summary: 'Encapsulation, public/private, and initializer lists.',
+        lessonId: 'cpp-oop',
+      },
+      {
+        id: 'cpp-rm-5',
+        title: 'Maps, Sets & Complexity',
+        order: 5,
+        difficulty: 'Intermediate',
+        summary: 'std::unordered_map, std::set, and priority_queue.',
+      },
+      {
+        id: 'cpp-rm-6',
+        title: 'Templates & Smart Pointers',
+        order: 6,
+        difficulty: 'Advanced',
+        summary: 'Generic programming and RAII with std::unique_ptr.',
+      },
+    ],
+  },
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    shortName: 'JS',
+    tagline: 'Interactive web logic, functional arrays & async patterns',
+    description:
+      'Learn modern ES6+ JavaScript: let/const, strict equality, arrow functions, array transformations, and async/await.',
+    badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800',
+    roadmap: [
+      {
+        id: 'js-rm-1',
+        title: 'Introduction to JavaScript',
+        order: 1,
+        difficulty: 'Beginner',
+        summary: 'const vs let, template literals, and strict equality (===).',
+        lessonId: 'js-intro',
+      },
+      {
+        id: 'js-rm-2',
+        title: 'Functions, Arrow Syntax & Control Flow',
+        order: 2,
+        difficulty: 'Beginner',
+        summary: 'Arrow functions, default parameters, and truthy/falsy rules.',
+        lessonId: 'js-control-functions',
+      },
+      {
+        id: 'js-rm-3',
+        title: 'Arrays and Functional Methods',
+        order: 3,
+        difficulty: 'Beginner',
+        summary: 'map, filter, reduce, and safe numeric sorting.',
+        lessonId: 'js-arrays-methods',
+      },
+      {
+        id: 'js-rm-4',
+        title: 'Objects, Destructuring & Async Basics',
+        order: 4,
+        difficulty: 'Intermediate',
+        summary: 'Spread syntax, destructuring, Promises, and async/await.',
+        lessonId: 'js-objects-async',
+      },
+      {
+        id: 'js-rm-5',
+        title: 'Closures, Scope & Event Loop',
+        order: 5,
+        difficulty: 'Intermediate',
+        summary: 'Lexical scope, call stack, microtasks, and callbacks.',
+      },
+      {
+        id: 'js-rm-6',
+        title: 'Maps, Sets & TypeScript Readiness',
+        order: 6,
+        difficulty: 'Advanced',
+        summary: 'ES6 Map/Set collections and static type discipline.',
+      },
+    ],
+  },
+];
+
+export function getLearningPath(languageId: LanguageId): LearningPath {
+  return LEARNING_PATHS.find((p) => p.id === languageId) ?? LEARNING_PATHS[0];
+}
+
+export function getLessonById(lessonId: string): Lesson | undefined {
+  return ALL_LESSONS.find((l) => l.id === lessonId);
+}
+
+export function getLessonsForLanguage(languageId: LanguageId): Lesson[] {
+  return ALL_LESSONS.filter((l) => l.language === languageId).sort((a, b) => a.order - b.order);
+}
